@@ -1,0 +1,34 @@
+{
+    // ---- CMake Tools -------------------------------------------------------
+    "cmake.useCMakePresets": "always",
+    "cmake.configureOnOpen": true,
+    "cmake.buildBeforeRun": true,
+    // Copy compile_commands.json to the root so every tool finds it
+    "cmake.copyCompileCommands": "${workspaceFolder}/compile_commands.json",
+
+    // ---- C/C++ IntelliSense ------------------------------------------------
+    // Let CMake Tools feed include paths/defines/flags to IntelliSense,
+    // so there's no c_cpp_properties.json to keep in sync.
+    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+    "C_Cpp.default.cppStandard": "c++20",
+    "C_Cpp.default.cStandard": "c17",
+
+    // ---- Editor ------------------------------------------------------------
+    "files.trimTrailingWhitespace": true,
+    "files.insertFinalNewline": true,
+    "[cpp]": {
+        "editor.formatOnSave": true   // uses .clang-format if present
+    },
+    "[c]": {
+        "editor.formatOnSave": true
+    },
+
+    // ---- Keep build output out of search / file watcher --------------------
+    "files.watcherExclude": {
+        "**/build/**": true
+    },
+    "search.exclude": {
+        "**/build": true,
+        "compile_commands.json": true
+    }
+}

@@ -1,0 +1,38 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "CMake: configure",
+            "type": "cmake",
+            "command": "configure",
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: build",
+            "type": "cmake",
+            "command": "build",
+            "group": { "kind": "build", "isDefault": true },  // Ctrl/Cmd+Shift+B
+            "problemMatcher": {
+                "base": "$gcc",
+                "fileLocation": "absolute"
+            },
+            "windows": {
+                "problemMatcher": "$msCompile"
+            }
+        },
+        {
+            "label": "CMake: clean rebuild",
+            "type": "cmake",
+            "command": "cleanRebuild",
+            "problemMatcher": []
+        },
+        {
+            "label": "CTest: run tests",
+            "type": "cmake",
+            "command": "test",
+            "group": "test",
+            "dependsOn": "CMake: build",
+            "problemMatcher": []
+        }
+    ]
+}

@@ -1,0 +1,53 @@
+{
+    // Pick the target to debug in the CMake Tools status bar ("launch target"),
+    // then press F5. ${command:cmake.launchTargetPath} resolves to that executable.
+    "version": "0.2.0",
+    "configurations": [
+        {
+            // Linux (gdb) and macOS (lldb via cpptools). Also Windows with MinGW gdb.
+            "name": "Debug (gdb / lldb)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${command:cmake.launchTargetPath}",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "stopAtEntry": false,
+            "externalConsole": false,
+            "preLaunchTask": "CMake: build",
+            "linux":   { "MIMode": "gdb" },
+            "osx":     { "MIMode": "lldb" },
+            "windows": { "MIMode": "gdb", "miDebuggerPath": "gdb.exe" },
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            // Windows with the MSVC toolchain (msvc-debug preset).
+            "name": "Debug (MSVC)",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${command:cmake.launchTargetPath}",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "stopAtEntry": false,
+            "console": "integratedTerminal",
+            "preLaunchTask": "CMake: build"
+        },
+        {
+            // CodeLLDB: recommended on macOS (esp. Apple Silicon); works on Linux too.
+            "name": "Debug (CodeLLDB)",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${command:cmake.launchTargetPath}",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "CMake: build"
+        }
+    ]
+}

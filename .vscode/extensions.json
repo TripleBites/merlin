@@ -1,0 +1,8 @@
+{
+    // VS Code will prompt to install these when the folder is opened.
+    "recommendations": [
+        "ms-vscode.cpptools",        // C++ IntelliSense + gdb/lldb/MSVC debugging
+        "ms-vscode.cmake-tools",     // configure/build/launch via CMakePresets.json
+        "vadimcn.vscode-lldb"        // CodeLLDB: best debugger option on macOS
+    ]
+}
